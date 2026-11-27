@@ -1,0 +1,56 @@
+# File Lock
+
+<img src="docs/icon.png" width="128" align="right" alt="File Lock icon">
+
+**Lock any file or folder on your Mac with a right-click, and open it only with your fingerprint.**
+
+File Lock is a small menu-bar app for macOS. It encrypts files and folders with AES-256 and unlocks them with Touch ID (or your Mac password).
+
+## Features
+- **Right-click → “Lock with Touch ID”** on any file or folder. The item is encrypted in place.
+- **Locked items keep their own icon** – a document still looks like a document, a folder like a folder – with a small lock badge in the corner.
+- **Double-click to open.** Touch ID appears, and the file opens in its usual app.
+- **Quick Look (Space) works too** – it asks for your fingerprint first.
+- **Re-locks automatically** when you close the file, including any changes you saved.
+- Works with every kind of file: documents, images, video and whole folders.
+- **Right-click → “Remove Lock Permanently”** turns a locked item back into a regular one.
+
+## How it works
+- Locking replaces the item with `Name.ext.filelock`, encrypted with AES-256-GCM in 1 MB chunks (folders are archived first with `ditto`).
+- The 256-bit key is created on first launch and stored in your login keychain. You can back it up and restore it from the menu-bar icon.
+- Opening decrypts a temporary copy to `~/Library/Application Support/local.filelock/open.noindex/`. When no app is using it anymore (checked via Accessibility window info and `lsof`), changes are encrypted back and the copy is deleted.
+- A crash journal makes sure open copies are re-locked on the next launch.
+
+## Install
+1. Open `File Lock 1.1.dmg` and drag the app into **Applications**.
+2. Open it once from Applications. If macOS warns you: **System Settings → Privacy & Security → Open Anyway**.
+3. Allow **Accessibility** when asked – it lets the app know when you close a file.
+
+From then on, File Lock runs in the background with a lock icon in the menu bar.
+
+## Important
+- **Back up your encryption key** (menu-bar icon → “Back Up Encryption Key”) and keep the file somewhere safe. Without the key, locked files can’t be opened if your Mac is reset.
+- A locked file opens only on the Mac that locked it, or on another Mac after “Restore Key from Backup”.
+- If the right-click item doesn’t appear: menu-bar icon → “Enable Right-Click Menu”.
+- No Touch ID? Your Mac password works too.
+
+## Build from source
+Requirements: macOS 14 or later, Xcode Command Line Tools, and an **Apple Development** signing certificate (sign in with any Apple ID in Xcode → Settings → Accounts; a free account works). The certificate’s team ID is used for the app group that connects the app and its Quick Look extension.
+
+```bash
+./build.sh
+```
+
+The script compiles the app and its two extensions (Finder Sync and Quick Look) with `swiftc`, signs them, and creates `dist/File Lock 1.1.dmg`. It does not install anything.
+
+## Project layout
+| Path | What it is |
+|---|---|
+| `Sources/App` | The main menu-bar app (Swift) |
+| `Sources/FinderExt` | Finder Sync extension – the right-click menu |
+| `Sources/PreviewExt` | Quick Look extension – preview with Touch ID |
+| `Sources/Resources` | Info.plist files and entitlements |
+| `Sources/Tools` | Scripts that draw the app icon and the DMG background |
+
+## License
+MIT – see [LICENSE](LICENSE).

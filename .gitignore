@@ -1,0 +1,6 @@
+.DS_Store
+.build-tmp/
+build.log
+dist/
+*.dmg
+Sources/Installer/

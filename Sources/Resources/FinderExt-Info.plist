@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CFBundleDevelopmentRegion</key><string>en</string>
+	<key>CFBundleIdentifier</key><string>local.filelock.finder</string>
+	<key>CFBundleName</key><string>File Lock – Finder</string>
+	<key>CFBundleDisplayName</key><string>File Lock</string>
+	<key>CFBundleExecutable</key><string>FinderExt</string>
+	<key>CFBundlePackageType</key><string>XPC!</string>
+	<key>CFBundleShortVersionString</key><string>__VERSION__</string>
+	<key>CFBundleVersion</key><string>__BUILD__</string>
+	<key>LSMinimumSystemVersion</key><string>14.0</string>
+	<key>NSExtension</key>
+	<dict>
+		<key>NSExtensionAttributes</key><dict/>
+		<key>NSExtensionPointIdentifier</key><string>com.apple.FinderSync</string>
+		<key>NSExtensionPrincipalClass</key><string>FinderExt.FinderSync</string>
+	</dict>
+</dict>
+</plist>
