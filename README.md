@@ -52,5 +52,8 @@ The script compiles the app and its two extensions (Finder Sync and Quick Look) 
 | `Sources/Resources` | Info.plist files and entitlements |
 | `Sources/Tools` | Scripts that draw the app icon and the DMG background |
 
+## Support
+File Lock is free and open source. If it’s useful to you, you can [buy me a coffee on Ko-fi](https://ko-fi.com/daniel553).
+
 ## License
 MIT – see [LICENSE](LICENSE).
