@@ -21,8 +21,11 @@ File Lock is a small menu-bar app for macOS. It encrypts files and folders with 
 - Opening decrypts a temporary copy to `~/Library/Application Support/local.filelock/open.noindex/`. When no app is using it anymore (checked via Accessibility window info and `lsof`), changes are encrypted back and the copy is deleted.
 - A crash journal makes sure open copies are re-locked on the next launch.
 
+## Download
+**[⬇︎ Download File Lock 1.1 (DMG)](https://github.com/daniel-trackpad-apps/FileLock/raw/main/download/File-Lock-1.1.dmg)** – macOS 14 or later.
+
 ## Install
-1. Open `File Lock 1.1.dmg` and drag the app into **Applications**.
+1. Open `File-Lock-1.1.dmg` and drag the app into **Applications**.
 2. Open it once from Applications. If macOS warns you: **System Settings → Privacy & Security → Open Anyway**.
 3. Allow **Accessibility** when asked – it lets the app know when you close a file.
 
