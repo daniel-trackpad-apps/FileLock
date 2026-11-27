@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>File Lock</title>
+<meta name="description" content="Encrypt any file or folder on your Mac and unlock it only with Touch ID. A small, native, open-source Mac app.">
+<link rel="icon" href="icon.png">
+<style>
+  :root{--bg:#f6f6f8;--fg:#1d1d1f;--muted:#5f5f66;--card:#fff;--line:#e4e4ea;--accent:#1a9e85}
+  @media (prefers-color-scheme:dark){:root{--bg:#121214;--fg:#f2f2f4;--muted:#a0a0aa;--card:#1c1c20;--line:#2c2c33;--accent:#4fd1b5}}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 -apple-system,BlinkMacSystemFont,"SF Pro Text",Helvetica,Arial,sans-serif}
+  main{max-width:860px;margin:0 auto;padding:56px 20px 72px}
+  .head{display:flex;align-items:center;gap:18px;margin-bottom:12px}
+  .head img{width:84px;height:84px}
+  h1{font-size:40px;line-height:1.1;margin:0;letter-spacing:-.02em}
+  .lead{font-size:20px;color:var(--muted);margin:0 0 28px}
+  .actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:40px}
+  .btn{display:inline-block;padding:10px 18px;border-radius:10px;background:var(--accent);color:#fff;text-decoration:none;font-weight:600}
+  .btn.secondary{background:transparent;color:var(--fg);border:1px solid var(--line)}
+  .shot{width:100%;height:auto;border-radius:12px;border:1px solid var(--line);background:var(--card);margin:0 0 40px}
+  h2{font-size:22px;margin:36px 0 12px}
+  ul{padding-left:20px;margin:0}
+  li{margin:6px 0}
+  .note{color:var(--muted);font-size:14px}
+  footer{margin-top:48px;padding-top:20px;border-top:1px solid var(--line);color:var(--muted);font-size:14px}
+  a{color:var(--accent)}
+</style>
+</head>
+<body>
+<main>
+  <div class="head"><img src="icon.png" alt="File Lock icon"><h1>File Lock</h1></div>
+  <p class="lead">Encrypt any file or folder on your Mac and unlock it only with Touch ID.</p>
+
+  <div class="actions">
+    <a class="btn" href="https://github.com/daniel-trackpad-apps/FileLock/releases/latest">Download (.dmg)</a>
+    <a class="btn secondary" href="https://github.com/daniel-trackpad-apps/FileLock">Source on GitHub</a>
+  </div>
+
+  <img class="shot" src="screenshot.png" alt="Lock with Touch ID in the Finder context menu">
+
+  <p>File Lock is a small native menu-bar app that protects private files and folders right where they are, without moving them into a vault. Locked items keep their normal icon with a small lock badge, open with your fingerprint, and lock themselves again when you close them.</p>
+  <p class="note">Requires macOS 14 or later. Touch ID is recommended; your Mac password works too.</p>
+
+  <h2>Features</h2>
+  <ul>
+    <li><strong>Lock anything.</strong> Documents, photos, videos and whole folders, encrypted with AES-256-GCM.</li>
+    <li><strong>Looks the same.</strong> Locked items keep their own icon with a small lock badge, so you always know what they are.</li>
+    <li><strong>Touch ID to open.</strong> Double-click a locked item, verify, and it opens in its usual app.</li>
+    <li><strong>Quick Look support.</strong> Pressing Space on a locked file asks for Touch ID before showing the preview.</li>
+    <li><strong>Re-locks automatically.</strong> When you close the file, your changes are encrypted back and the temporary copy is removed.</li>
+    <li><strong>Private.</strong> The key is created on your Mac and kept in your keychain, with backup and restore from the menu bar. No network access, no account, no data collection.</li>
+  </ul>
+
+  <h2>Install</h2>
+  <p>Download the latest <code>.dmg</code> from the <a href="https://github.com/daniel-trackpad-apps/FileLock/releases/latest">Releases</a> page, open it, and drag <strong>File Lock</strong> to <strong>Applications</strong>. The app is not notarized, so on first launch go to <strong>System Settings → Privacy &amp; Security</strong> and click <strong>Open Anyway</strong>. It then asks for <strong>Accessibility</strong> permission, which it uses to notice when you close a file. Full instructions are in the <a href="https://github.com/daniel-trackpad-apps/FileLock#install">README</a>.</p>
+
+  <footer>
+    Free and open source (MIT). If it's useful to you, you can <a href="https://ko-fi.com/daniel553">buy me a coffee on Ko-fi</a>.
+  </footer>
+</main>
+</body>
+</html>
