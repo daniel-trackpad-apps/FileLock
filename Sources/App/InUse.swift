@@ -39,15 +39,47 @@ enum InUse {
             let p = URL(string: d)?.standardizedFileURL.path ?? d
             if p == plainPath || p.hasPrefix(plainPath + "/") { return true }
         }
-        let name = (plainPath as NSString).lastPathComponent
+        let name = clean((plainPath as NSString).lastPathComponent)
         let stem = (name as NSString).deletingPathExtension
+        // Folder: a Finder window showing a subfolder inside it also counts as in use
+        let subNames = isDir ? subfolderNames(plainPath) : []
         for w in windows {
-            guard let t = w.title, !t.isEmpty else { continue }
+            guard let raw = w.title else { continue }
+            let t = clean(raw)
+            guard !t.isEmpty else { continue }
             if t == name || t == stem { return true }
             if name.count >= 4 && t.hasPrefix(name) { return true }
             if stem.count >= 4 && t.hasPrefix(stem) { return true }
+            if subNames.contains(t) { return true }
         }
         return lsof(plainPath, isDir: isDir)
+    }
+
+    /// Finder wraps right-to-left names in hidden direction marks (LRM, FSI, PDI…) – strip them before comparing
+    static func clean(_ s: String) -> String {
+        let hidden: Set<Unicode.Scalar> = ["\u{200E}", "\u{200F}", "\u{061C}",
+                                           "\u{202A}", "\u{202B}", "\u{202C}", "\u{202D}", "\u{202E}",
+                                           "\u{2066}", "\u{2067}", "\u{2068}", "\u{2069}", "\u{FEFF}"]
+        var out = String.UnicodeScalarView()
+        out.append(contentsOf: s.unicodeScalars.filter { !hidden.contains($0) })
+        return String(out).precomposedStringWithCanonicalMapping.trimmingCharacters(in: .whitespaces)
+    }
+
+    private static func subfolderNames(_ root: String) -> Set<String> {
+        var out = Set<String>()
+        let fm = FileManager.default
+        guard let en = fm.enumerator(at: URL(fileURLWithPath: root), includingPropertiesForKeys: [.isDirectoryKey],
+                                     options: [.skipsPackageDescendants]) else { return out }
+        var n = 0
+        for case let u as URL in en {
+            n += 1
+            if n > 5000 { break }
+            if (try? u.resourceValues(forKeys: [.isDirectoryKey]))?.isDirectory == true {
+                let s = clean(u.lastPathComponent)
+                if s.count >= 2 { out.insert(s) }
+            }
+        }
+        return out
     }
 
     static func lsof(_ path: String, isDir: Bool) -> Bool {

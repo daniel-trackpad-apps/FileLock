@@ -2,7 +2,7 @@ import AppKit
 
 struct Session: Codable {
     let id: String
-    let locked: String
+    var locked: String
     let plain: String
     let isDir: Bool
     var fingerprint: String
@@ -128,6 +128,12 @@ final class SessionManager {
         }
     }
 
+    /// A locked item was moved (approved with Touch ID) while open – re-lock it at its new location
+    func moved(from old: String, to new: String) {
+        for i in sessions.indices where sessions[i].locked == old { sessions[i].locked = new }
+        save()
+    }
+
     func finishAll() {
         for s in sessions { finish(s.id) }
     }
@@ -153,6 +159,7 @@ final class SessionManager {
             } else {
                 // Items locked by older versions get the new icon when they are closed
                 LockIcon.apply(LockIcon.original(of: plain), to: locked)
+                Guard.shared.add(locked.path)
             }
         }
         try fm.removeItem(at: holder)

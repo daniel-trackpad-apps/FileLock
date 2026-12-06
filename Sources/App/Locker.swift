@@ -55,6 +55,7 @@ enum Locker {
             throw error
         }
         LockIcon.apply(icon, to: dst)
+        Guard.shared.add(dst.path)
         try fm.removeItem(at: src)
         return dst
     }
@@ -106,7 +107,8 @@ enum Locker {
         let plain = try decrypt(locked, into: tmp)
         let dest = Paths.unique(locked.deletingLastPathComponent().appendingPathComponent(plain.lastPathComponent))
         try fm.moveItem(at: plain, to: dest)
-        try fm.removeItem(at: locked)
+        Guard.shared.remove(locked.path)
+        do { try fm.removeItem(at: locked) } catch { Guard.shared.add(locked.path); throw error }
         return dest
     }
 
@@ -117,10 +119,12 @@ enum Locker {
         let part = partURL(for: locked)
         try encryptItem(plain, isDir: dir, to: part, key: key)
         if fm.fileExists(atPath: locked.path) {
-            _ = try fm.replaceItemAt(locked, withItemAt: part)
+            Guard.shared.remove(locked.path)
+            do { _ = try fm.replaceItemAt(locked, withItemAt: part) } catch { Guard.shared.add(locked.path); throw error }
         } else {
             try fm.moveItem(at: part, to: locked)
         }
         LockIcon.apply(LockIcon.original(of: plain), to: locked)
+        Guard.shared.add(locked.path)
     }
 }

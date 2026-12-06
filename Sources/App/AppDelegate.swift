@@ -34,6 +34,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         SessionManager.shared.onChange = { [weak st] in st?.refresh() }
         try? SMAppService.mainApp.register()
         Actions.enableExtensions()
+        Guard.shared.onMoved = { old, new in SessionManager.shared.moved(from: old, to: new) }
+        Guard.shared.start()
         let queued = pending
         pending = []
         queued.forEach { $0() }
