@@ -62,5 +62,11 @@ The script compiles the app and its two extensions (Finder Sync and Quick Look) 
 ## Support
 File Lock is free and open source. If it’s useful to you, you can [buy me a coffee on Ko-fi](https://ko-fi.com/daniel553).
 
+You can also send Bitcoin to:
+
+`bc1qzr9dywd2un4ff2xuhyqak0gs779cdrrfvsah9f`
+
+<img src="docs/bitcoin-qr.svg" width="160" alt="Bitcoin QR code">
+
 ## License
 MIT – see [LICENSE](LICENSE).
