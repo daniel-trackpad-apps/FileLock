@@ -4,9 +4,25 @@
 
 **Lock any file or folder on your Mac with a right-click, and open it only with your fingerprint.**
 
-<a href="https://macnative.io/apps/file-lock?utm_source=macnative-badge&utm_medium=referral" target="_blank" rel="noopener"><img src="https://macnative.io/badge?kind=listed&theme=default&slug=file-lock" alt="Listed on MacNative" width="212" height="58" /></a>
+<a href="https://macnative.io/apps/file-lock?utm_source=macnative-badge&utm_medium=referral" target="_blank" rel="noopener"><img src="https://macnative.io/badge?kind=listed&theme=default&slug=file-lock" alt="Listed on MacNative" width="212" height="58" /></a> <a href="#tip-jar"><img src="docs/bitcoin-badge.svg" height="58" alt="Tip in Bitcoin"></a>
 
 File Lock is a small menu-bar app for macOS. It encrypts files and folders with AES-256 and unlocks them with Touch ID (or your Mac password).
+
+## Tip jar
+
+<img src="docs/bitcoin-qr.svg" width="150" align="right" alt="Bitcoin QR code: scan to tip">
+
+**Your files are locked tight. The tip jar is wide open.**
+
+File Lock is free and open source, with no ads and no tracking. If it earned a spot on your Mac, drop a few sats in the jar 🧡
+
+```
+bc1qzr9dywd2un4ff2xuhyqak0gs779cdrrfvsah9f
+```
+
+<sub>Click the copy icon on the address, or scan the code. Prefer fiat? [Buy me a coffee on Ko-fi](https://ko-fi.com/daniel553).</sub>
+
+<br clear="right">
 
 ## Features
 - **Right-click → “Lock with Touch ID”** on any file or folder. The item is encrypted in place.
@@ -58,15 +74,6 @@ The script compiles the app and its two extensions (Finder Sync and Quick Look) 
 | `Sources/PreviewExt` | Quick Look extension – preview with Touch ID |
 | `Sources/Resources` | Info.plist files and entitlements |
 | `Sources/Tools` | Scripts that draw the app icon and the DMG background |
-
-## Support
-File Lock is free and open source. If it’s useful to you, you can [buy me a coffee on Ko-fi](https://ko-fi.com/daniel553).
-
-You can also send Bitcoin to:
-
-`bc1qzr9dywd2un4ff2xuhyqak0gs779cdrrfvsah9f`
-
-<img src="docs/bitcoin-qr.svg" width="160" alt="Bitcoin QR code">
 
 ## License
 MIT – see [LICENSE](LICENSE).
