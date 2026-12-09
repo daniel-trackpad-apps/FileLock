@@ -31,9 +31,14 @@ enum Actions {
             !Locker.isLocked($0) && fm.fileExists(atPath: $0.path) && !Paths.isInternal($0) && $0.path != "/"
         }
         guard !targets.isEmpty else { return }
+        // Apps are not encrypted – they just ask for Touch ID when launched
+        let apps = targets.filter { AppLock.isApp($0) }
+        if !apps.isEmpty { AppLock.shared.lock(apps) }
+        let files = targets.filter { !AppLock.isApp($0) }
+        guard !files.isEmpty else { return }
         SessionManager.shared.work.async {
             var errors: [String] = []
-            for u in targets {
+            for u in files {
                 do { try Locker.lock(u) } catch { errors.append("“\(u.lastPathComponent)”: \(error.localizedDescription)") }
             }
             if !errors.isEmpty {

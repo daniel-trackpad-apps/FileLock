@@ -36,6 +36,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         Actions.enableExtensions()
         Guard.shared.onMoved = { old, new in SessionManager.shared.moved(from: old, to: new) }
         Guard.shared.start()
+        AppLock.shared.start()
         let queued = pending
         pending = []
         queued.forEach { $0() }
@@ -89,6 +90,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             switch host {
             case "lock": Actions.lock(urls)
             case "unlock": Actions.removeLock(urls)
+            case "lockapp": AppLock.shared.lock(urls)
+            case "unlockapp": AppLock.shared.unlock(urls)
             case "open": SessionManager.shared.open(urls)
             default: break
             }

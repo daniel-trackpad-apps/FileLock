@@ -11,6 +11,7 @@
 	<key>CFBundleShortVersionString</key><string>__VERSION__</string>
 	<key>CFBundleVersion</key><string>__BUILD__</string>
 	<key>LSMinimumSystemVersion</key><string>14.0</string>
+	<key>FLAppGroup</key><string>__GROUP__</string>
 	<key>NSExtension</key>
 	<dict>
 		<key>NSExtensionAttributes</key><dict/>

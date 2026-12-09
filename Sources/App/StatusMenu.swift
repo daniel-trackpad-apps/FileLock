@@ -39,6 +39,21 @@ final class StatusMenu: NSObject, NSMenuDelegate {
             add(menu, "Lock All Now", #selector(lockAll))
             menu.addItem(.separator())
         }
+        let apps = AppLock.shared.entries
+        if !apps.isEmpty {
+            let sub = NSMenu()
+            sub.autoenablesItems = false
+            for e in apps.sorted(by: { $0.name.localizedCompare($1.name) == .orderedAscending }) {
+                let i = NSMenuItem(title: "Remove Lock from “\(e.name)”", action: #selector(unlockApp(_:)), keyEquivalent: "")
+                i.target = self
+                i.representedObject = e.id
+                sub.addItem(i)
+            }
+            let parent = NSMenuItem(title: "Locked Apps (\(apps.count))", action: nil, keyEquivalent: "")
+            parent.submenu = sub
+            menu.addItem(parent)
+            menu.addItem(.separator())
+        }
         add(menu, "Back Up Encryption Key", #selector(backup))
         add(menu, "Restore Key from Backup", #selector(restore))
         menu.addItem(.separator())
@@ -56,6 +71,9 @@ final class StatusMenu: NSObject, NSMenuDelegate {
         }
     }
     @objc private func backup() { Actions.backupKey() }
+    @objc private func unlockApp(_ sender: NSMenuItem) {
+        if let id = sender.representedObject as? String { AppLock.shared.unlock(ids: [id]) }
+    }
     @objc private func restore() { Actions.restoreKey() }
     @objc private func extensions() { Actions.showExtensionSettings() }
     @objc private func accessibility() {

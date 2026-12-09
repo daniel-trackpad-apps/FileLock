@@ -31,6 +31,7 @@ bc1qzr9dywd2un4ff2xuhyqak0gs779cdrrfvsah9f
 - **Quick Look (Space) works too** – it asks for your fingerprint first.
 - **Re-locks automatically** when you close the file, including any changes you saved.
 - **Moving, renaming, trashing or deleting a locked item asks for Touch ID** – the normal way, in Finder. If you cancel, the item goes right back where it was.
+- **Lock apps too.** Right-click an app → “Lock with Touch ID”. The app isn’t changed – it just asks for your fingerprint every time it opens.
 - Works with every kind of file: documents, images, video and whole folders.
 - **Right-click → “Remove Lock Permanently”** turns a locked item back into a regular one.
 
@@ -39,13 +40,14 @@ bc1qzr9dywd2un4ff2xuhyqak0gs779cdrrfvsah9f
 - The 256-bit key is created on first launch and stored in your login keychain. You can back it up and restore it from the menu-bar icon.
 - Opening decrypts a temporary copy to `~/Library/Application Support/local.filelock/open.noindex/`. When no app is using it anymore (checked via Accessibility window info and `lsof`), changes are encrypted back and the copy is deleted.
 - A crash journal makes sure open copies are re-locked on the next launch.
+- Locked apps are not encrypted. When one launches, File Lock pauses it right away (`SIGSTOP`), asks for Touch ID, then resumes it or closes it (`Sources/App/AppLock.swift`). Manage them from the menu-bar icon → “Locked Apps”.
 - Locked items are watched with kqueue (`Sources/App/Guard.swift`). A move or rename asks for Touch ID and is undone if you cancel. To make deletion undoable too, each locked item has a hidden APFS clone (`clonefile`, no extra disk space) that is used to restore it.
 
 ## Download
-**[⬇︎ Download File Lock 1.2 (DMG)](https://github.com/daniel-trackpad-apps/FileLock/releases/latest/download/File.Lock.1.2.dmg)** – macOS 14 or later. All versions: [Releases](https://github.com/daniel-trackpad-apps/FileLock/releases).
+**[⬇︎ Download File Lock 1.3 (DMG)](https://github.com/daniel-trackpad-apps/FileLock/releases/latest/download/File.Lock.1.3.dmg)** – macOS 14 or later. All versions: [Releases](https://github.com/daniel-trackpad-apps/FileLock/releases).
 
 ## Install
-1. Open `File.Lock.1.2.dmg` and drag the app into **Applications**.
+1. Open `File.Lock.1.3.dmg` and drag the app into **Applications**.
 2. Open it once from Applications. If macOS warns you: **System Settings → Privacy & Security → Open Anyway**.
 3. Allow **Accessibility** when asked – it lets the app know when you close a file.
 
@@ -64,7 +66,7 @@ Requirements: macOS 14 or later, Xcode Command Line Tools, and an **Apple Develo
 ./build.sh
 ```
 
-The script compiles the app and its two extensions (Finder Sync and Quick Look) with `swiftc`, signs them, and creates `dist/File Lock 1.2.dmg`. It does not install anything.
+The script compiles the app and its two extensions (Finder Sync and Quick Look) with `swiftc`, signs them, and creates `dist/File Lock 1.3.dmg`. It does not install anything.
 
 ## Project layout
 | Path | What it is |

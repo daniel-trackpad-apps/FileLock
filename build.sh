@@ -9,7 +9,7 @@ SRC="$ROOT/Sources"
 LOG="$ROOT/build.log"
 exec > >(tee "$LOG") 2>&1
 
-VERSION="1.2"
+VERSION="1.3"
 BUILD="$(date +%Y%m%d%H%M)"
 APPNAME="File Lock"
 OUTDIR="$ROOT/dist"

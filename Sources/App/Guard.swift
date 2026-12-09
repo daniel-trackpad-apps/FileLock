@@ -215,9 +215,17 @@ final class Guard {
     private func load() {
         guard let d = try? Data(contentsOf: registry),
               let recs = try? JSONDecoder().decode([Record].self, from: d) else { return }
-        for r in recs {
+        for var r in recs {
+            // The drive number (dev) can change after a restart – match by path and file number
+            if let id = ident(r.path), id.ino == r.ino, id.dev != r.dev { r = Record(path: r.path, clone: r.clone, ino: r.ino, dev: id.dev) }
+            let k = key(r.dev, r.ino)
+            if let old = items[k], old.rec.path == r.path {
+                // Duplicate entry for the same file (from an earlier version) – keep one, delete the extra clone
+                if let c = r.clone, c != old.rec.clone { try? fm.removeItem(atPath: c) }
+                continue
+            }
             let w = Watch(r)
-            items[key(r.dev, r.ino)] = w
+            items[k] = w
             if let id = ident(r.path), id.ino == r.ino, id.dev == r.dev { attach(w) }
         }
     }
