@@ -4,7 +4,7 @@
 
 **Lock any file or folder on your Mac with a right-click, and open it only with your fingerprint.**
 
-<a href="https://macnative.io/apps/file-lock?utm_source=macnative-badge&utm_medium=referral" target="_blank" rel="noopener"><img src="https://macnative.io/badge?kind=listed&theme=default&slug=file-lock" alt="Listed on MacNative" width="212" height="58" /></a> <a href="#tip-jar"><img src="docs/bitcoin-badge.svg" height="58" alt="Tip in Bitcoin"></a>
+<a href="https://macnative.io/apps/file-lock?utm_source=macnative-badge&utm_medium=referral" target="_blank" rel="noopener"><img src="https://macnative.io/badge?kind=listed&theme=default&slug=file-lock" alt="Listed on MacNative" width="212" height="58" /></a> <a href="https://www.producthunt.com/posts/file-lock?embed=true&utm_source=badge-featured&utm_medium=badge&utm_campaign=badge-file-lock" target="_blank" rel="noopener"><img src="https://api.producthunt.com/widgets/embed-image/v1/featured.svg?post_id=1361049&theme=light" alt="File Lock on Product Hunt" width="250" height="54" /></a> <a href="#tip-jar"><img src="docs/bitcoin-badge.svg" height="58" alt="Tip in Bitcoin"></a>
 
 File Lock is a small menu-bar app for macOS. It encrypts files and folders with AES-256 and unlocks them with Touch ID (or your Mac password).
 
