@@ -8,6 +8,8 @@
 
 File Lock is a small menu-bar app for macOS. It encrypts files and folders with AES-256 and unlocks them with Touch ID (or your Mac password).
 
+<p align="center"><img src="docs/screenshot.png" width="720" alt="Right-click a folder in Finder and choose Lock with Touch ID"></p>
+
 ## Tip jar
 
 <img src="docs/bitcoin-qr.svg" width="150" align="right" alt="Bitcoin QR code: scan to tip">
